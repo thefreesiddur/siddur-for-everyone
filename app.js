@@ -192,7 +192,7 @@ function flattenText(value) {
   }
   return typeof value === "string" ? stripMarkup(value) : "";
 }
-async function getSefariaText(ref) {
+async function getSefariaLeafText(ref) {
   const url = apiUrl(ref);
   const cacheName = "siddur-text-cache-v3";
   if ("caches" in window) {
@@ -231,6 +231,55 @@ async function getSefariaText(ref) {
   }
 }
 
+// Resolve complex Sefaria headings into their ordered child nodes. The text API
+// accepts leaf/section refs, but rejects many book-level SchemaNode refs.
+async function getSefariaText(ref, depth = 0) {
+  if (depth > 8) throw new Error("Sefaria section nesting is deeper than expected.");
+  const infoUrl = "https://www.sefaria.org/api/ref/" + encodeURIComponent(ref);
+  let info = null;
+  try {
+    const response = await fetch(infoUrl, { headers: { Accept: "application/json" } });
+    if (response.ok) info = await response.json();
+  } catch (_) {
+    // If the reference metadata endpoint is temporarily unavailable, try the
+    // text endpoint directly; a valid leaf reference will still load.
+  }
+  if (info && info.node_type === "SchemaNode" && Array.isArray(info.children) && info.children.length) {
+    const parts = [];
+    for (const child of info.children) {
+      const childRef = ref + ", " + child;
+      parts.push({ ref: childRef, data: await getSefariaText(childRef, depth + 1) });
+    }
+    const combined = new Map();
+    for (const part of parts) {
+      const versions = Array.isArray(part.data.versions) ? part.data.versions : [];
+      for (const version of versions) {
+        const language = version.language || version.languageFamilyName || "";
+        const key = language.toLowerCase();
+        const text = flattenText(version.text);
+        if (!text) continue;
+        if (!combined.has(key)) combined.set(key, { ...version, text });
+        else combined.get(key).text += "\n" + text;
+      }
+      if (!versions.length) {
+        if (part.data.he) {
+          const key = "hebrew";
+          if (!combined.has(key)) combined.set(key, { language: "he", text: flattenText(part.data.he) });
+          else combined.get(key).text += "\n" + flattenText(part.data.he);
+        }
+        if (part.data.text || part.data.en) {
+          const key = "english";
+          const text = flattenText(part.data.text || part.data.en);
+          if (!combined.has(key)) combined.set(key, { language: "en", text });
+          else combined.get(key).text += "\n" + text;
+        }
+      }
+    }
+    if (!combined.size) throw new Error("Sefaria found the section headings but returned no prayer text in its child sections.");
+    return { book: ref, ref, versions: Array.from(combined.values()), combinedSections: parts.map(p => p.ref) };
+  }
+  return getSefariaLeafText(ref);
+}
 function renderSefariaSection(data, ref) {
   const versions = Array.isArray(data.versions) ? data.versions : [];
   const hebrewVersion = versions.find(v => /^he(brew)?$/i.test(v.language || v.languageFamilyName || ""));
