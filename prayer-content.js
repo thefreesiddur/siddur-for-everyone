@@ -37,13 +37,6 @@ window.prayerContentData = {
         hebrew: "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לְהָנִיחַ תְּפִלִּין.",
         english: "Blessed are You, Adonai our God, Sovereign of the universe, who has made us holy through Your commandments and instructed us to put on tefillin."
       },
-      {
-        title: "Baruch Shem Kevod",
-        heTitle: "בָּרוּךְ שֵׁם כְּבוֹד",
-        note: "In Chabad practice, this is not routinely said after the head-tefillin blessing, because a second blessing is not normally recited. It is included here as a familiar response for cases in which a second blessing is required; follow your rabbi's guidance.",
-        hebrew: "בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד.",
-        english: "Blessed is the Name of His glorious kingdom forever and ever."
-      }
     ],
     ashkenaz: [
       {
