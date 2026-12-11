@@ -33,3 +33,6 @@ Upload the contents of this folder to an HTTPS static host. Once hosted over HTT
 3. Add full offline prayer-text storage and search.
 4. Test install flows on current Android Chrome and iOS Safari.
 5. Add privacy/accessibility review before public launch.
+
+## First real-text milestone
+The Morning Blessings section now includes Modeh Ani, Al Netilat Yadayim, Asher Yatzar, and Elohai Neshamah in Hebrew with vowel points and original English renderings. Other sections are visibly marked as not yet published instead of displaying placeholder prayers. These opening prayers are shared core texts; nusach-specific variants and the remaining service sections still require source-by-source review before release.
