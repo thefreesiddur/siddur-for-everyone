@@ -1,0 +1,18 @@
+{
+  "name": "A Siddur for Everyone | סידור לכולם",
+  "short_name": "My Siddur",
+  "description": "A free Hebrew and English daily siddur.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbfaf7",
+  "theme_color": "#17345b",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
