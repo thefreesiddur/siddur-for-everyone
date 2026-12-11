@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&display=swap');
+:root{--navy:#17345b;--navy2:#234a78;--gold:#b99a62;--ink:#243044;--muted:#6d7888;--paper:#fbfaf7;--line:#e6e1d8;--white:#fff;--prayer-size:1.18rem}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Heebo,Arial,sans-serif;line-height:1.55}
+button,a{font:inherit}
+button{cursor:pointer}
+.topbar{height:76px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1120px)/2));box-shadow:0 3px 14px #10274320}
+.brand{display:flex;align-items:center;gap:12px;color:white;text-decoration:none}
+.brand-mark{width:42px;height:42px;border:1px solid #d4bd91;border-radius:50%;display:grid;place-items:center;font-family:"Frank Ruhl Libre",serif;font-size:26px;color:#ead9b7}
+.brand strong,.brand small{display:block}.brand strong{font-size:15px;letter-spacing:.2px}.brand small{font-family:"Frank Ruhl Libre",serif;font-size:17px;color:#e2d3b5}
+.icon-button{background:#fff;color:var(--navy);border:0;border-radius:20px;padding:9px 15px;font-weight:600}
+main{max-width:1120px;margin:40px auto;padding:0 22px;min-height:70vh}
+.welcome-panel{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:stretch}
+.dedication{background:linear-gradient(145deg,#17345b,#244a76);color:#fff;border-radius:18px;padding:36px 30px;display:flex;flex-direction:column;justify-content:center;text-align:center;box-shadow:0 12px 30px #17345b20;min-height:390px}
+.dedication-kicker{color:#e0c99e;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+.dedication h1{font-family:"Frank Ruhl Libre",serif;font-weight:600;font-size:clamp(27px,3vw,37px);line-height:1.45;margin:18px 0;color:#fff}
+.dedication p{color:#e6eaf0;font-size:15px;max-width:390px;margin:0 auto}
+.dedication-rule{width:70px;height:1px;background:#c4a873;margin:26px auto 18px}
+.dedication>strong{font-size:14px;color:#e4d4b6}
+.welcome-copy{padding:28px 4px;align-self:center}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#9b7d4d;font-weight:700;margin:0 0 10px}
+h2{font-family:"Frank Ruhl Libre",Georgia,serif;color:var(--navy);font-size:clamp(32px,4vw,44px);line-height:1.15;margin:0 0 13px}
+.welcome-copy>p:not(.eyebrow){color:var(--muted);max-width:480px;margin:0 0 24px}
+.edition-choices{display:grid;gap:12px;max-width:460px}
+.edition-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;text-align:left;color:var(--ink);transition:.18s}
+.edition-card:hover{border-color:var(--gold);transform:translateY(-1px);box-shadow:0 7px 18px #1c35500c}
+.edition-icon{width:44px;height:44px;border-radius:11px;background:#eaf0f7;color:var(--navy);display:grid;place-items:center;font-family:"Frank Ruhl Libre",serif;font-size:27px}
+.edition-icon.ashkenaz{background:#f2eee6;color:#826b45}
+.edition-card strong,.edition-card small{display:block}.edition-card strong{font-size:16px}.edition-card small{font-family:"Frank Ruhl Libre",serif;font-size:17px;color:var(--muted)}
+.chevron{margin-left:auto;font-size:28px;color:#9b8a6c}
+footer{border-top:1px solid var(--line);padding:22px max(22px,calc((100vw - 1120px)/2));display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:13px}
+footer a,.text-button{color:var(--navy);text-decoration:none;font-weight:600;background:none;border:0;padding:0}
+.reader{padding-bottom:50px}
+.reader-heading{display:flex;align-items:center;justify-content:space-between;margin:10px 0 25px}
+.reader-heading h2{margin:0}.reader-heading .muted{margin:5px 0 0;font-family:"Frank Ruhl Libre",serif;font-size:20px}
+.muted{color:var(--muted)}
+.service-tabs{display:grid;grid-template-columns:repeat(3,1fr);background:#eeece7;padding:5px;border-radius:12px;gap:5px}
+.service-tab{border:0;background:transparent;border-radius:9px;padding:10px;color:#657083;font-weight:600}
+.service-tab small{font-family:"Frank Ruhl Libre",serif;font-size:16px}
+.service-tab.active{background:#fff;color:var(--navy);box-shadow:0 2px 7px #182b4210}
+.reader-tools{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:17px 0}
+.size-controls{display:flex;gap:5px}.size-controls button{background:#fff;border:1px solid var(--line);border-radius:7px;padding:5px 10px;color:var(--navy);font-weight:700}
+.reader-layout{display:grid;grid-template-columns:210px 1fr;gap:25px;align-items:start}
+.contents{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px;position:sticky;top:15px}
+.contents h3{font-family:"Frank Ruhl Libre",serif;color:var(--navy);font-size:20px;margin:0 0 12px}
+.section-link{display:block;width:100%;padding:9px 8px;text-align:left;border:0;border-radius:7px;background:transparent;color:#596579;font-size:14px}
+.section-link.active{background:#edf2f8;color:var(--navy);font-weight:700}
+.back-home{margin:16px 0 0}
+.prayer-content{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,42px);min-height:330px}
+.prayer-content h3{font-family:"Frank Ruhl Libre",serif;font-size:28px;color:var(--navy);margin:0 0 7px}
+.prayer-content .hebrew-label{font-family:"Frank Ruhl Libre",serif;color:#8a7048;font-size:23px;margin:0 0 22px}
+.prayer-block{border-top:1px solid var(--line);padding:19px 0}
+.prayer-block:first-of-type{border-top:0}
+.prayer-block h4{font-size:15px;margin:0 0 10px;color:#6b7482}
+.hebrew-placeholder{font-family:"Frank Ruhl Libre",serif;font-size:var(--prayer-size);line-height:2;text-align:right;direction:rtl;color:#273a53}
+.english-placeholder{font-size:15px;color:#596579;line-height:1.7;margin:8px 0 0}
+.accuracy-note{font-size:12px;color:#7d8795;margin:14px 0 0}
+dialog{border:0;border-radius:16px;max-width:470px;padding:32px;color:var(--ink);box-shadow:0 20px 70px #0d1e3380}
+dialog::backdrop{background:#101e32a6}
+.dialog-close{float:right;border:0;background:#f1f2f4;border-radius:50%;width:30px;height:30px;font-size:20px}
+dialog h2{font-size:32px}.about-dedication{background:#f4f0e7;border-radius:10px;padding:17px;text-align:center;font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);line-height:1.8}
+@media(max-width:760px){main{margin:22px auto}.welcome-panel{grid-template-columns:1fr;gap:20px}.dedication{min-height:300px;padding:28px 22px}.welcome-copy{padding:10px 2px 24px}.reader-layout{grid-template-columns:1fr}.contents{position:static}.contents #sectionLinks{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}.reader-heading{align-items:flex-start}.reader-heading h2{font-size:34px}footer{flex-direction:column}.prayer-content{padding:22px 18px}}

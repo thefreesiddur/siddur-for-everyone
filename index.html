@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17345b">
+  <meta name="description" content="A free Hebrew and English daily siddur with Chabad and Ashkenazi editions.">
+  <title>A Siddur for Everyone | סידור לכולם</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="homeLink" aria-label="Home">
+      <span class="brand-mark">ס</span>
+      <span><strong>A Siddur for Everyone</strong><small>סידור לכולם</small></span>
+    </a>
+    <button class="icon-button" id="installButton" hidden>Install app</button>
+  </header>
+
+  <main>
+    <section id="welcome" class="welcome-panel">
+      <div class="dedication">
+        <div class="dedication-kicker">Dedicated לעילוי נשמת</div>
+        <h1 dir="rtl" lang="he">אהרן בנימין בן נחמן מענדל ז״ל</h1>
+        <p>May every prayer offered through this siddur be a זכות for his נשמה and bring merit to all who use it.</p>
+        <div class="dedication-rule"></div>
+        <strong>A free gift to כלל ישראל.</strong>
+      </div>
+
+      <div class="welcome-copy">
+        <p class="eyebrow">HEBREW · ENGLISH · FREE</p>
+        <h2>A daily siddur for everyone.</h2>
+        <p>Choose the nusach that matches the shul you're praying in. Switch editions whenever you need.</p>
+        <div class="edition-choices">
+          <button class="edition-card" data-edition="chabad">
+            <span class="edition-icon">ח</span>
+            <span><strong>Chabad</strong><small>נוסח חב״ד</small></span>
+            <span class="chevron">›</span>
+          </button>
+          <button class="edition-card" data-edition="ashkenaz">
+            <span class="edition-icon ashkenaz">א</span>
+            <span><strong>Ashkenazi</strong><small>נוסח אשכנז</small></span>
+            <span class="chevron">›</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="reader" class="reader" hidden>
+      <div class="reader-heading">
+        <div>
+          <p class="eyebrow">YOUR DAILY SIDDUR</p>
+          <h2 id="editionTitle">Chabad</h2>
+          <p class="muted" id="editionSubtitle">נוסח חב״ד</p>
+        </div>
+        <button class="text-button" id="switchEdition">Switch nusach</button>
+      </div>
+
+      <nav class="service-tabs" aria-label="Prayer service">
+        <button class="service-tab active" data-service="shacharit">Shacharit<br><small>שחרית</small></button>
+        <button class="service-tab" data-service="mincha">Mincha<br><small>מנחה</small></button>
+        <button class="service-tab" data-service="maariv">Maariv<br><small>מעריב</small></button>
+      </nav>
+
+      <div class="reader-tools">
+        <span class="muted">Reading size</span>
+        <div class="size-controls">
+          <button id="decreaseText" aria-label="Decrease text size">A−</button>
+          <button id="increaseText" aria-label="Increase text size">A+</button>
+        </div>
+      </div>
+
+      <div class="reader-layout">
+        <aside class="contents">
+          <h3>Quick index</h3>
+          <div id="sectionLinks"></div>
+          <button class="text-button back-home" id="backHome">← Home</button>
+        </aside>
+        <article class="prayer-content" id="prayerContent" aria-live="polite"></article>
+      </div>
+      <p class="accuracy-note">This is the app's starter edition. Prayer texts and translations will be added and checked section by section before public release.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Free to use. No ads. No subscriptions.</span>
+    <a href="#about" id="aboutLink">About this project</a>
+  </footer>
+
+  <dialog id="aboutDialog">
+    <button class="dialog-close" id="closeAbout" aria-label="Close">×</button>
+    <p class="eyebrow">ABOUT THE PROJECT</p>
+    <h2>A Siddur for Everyone</h2>
+    <p>A free, community-focused Hebrew and English daily siddur, with Chabad and Ashkenazi editions.</p>
+    <div class="about-dedication" dir="rtl" lang="he">לעילוי נשמת<br><strong>אהרן בנימין בן נחמן מענדל ז״ל</strong></div>
+    <p>May the prayers of everyone who uses this siddur bring merit to his נשמה.</p>
+    <p class="muted">No fees, advertising, subscriptions, or account required.</p>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
