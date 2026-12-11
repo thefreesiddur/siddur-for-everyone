@@ -373,8 +373,8 @@ function renderPrayer(item) {
   return `<section class="prayer-entry">
     <h4 class="prayer-title">${escapeHTML(item.title)} <span dir="rtl" lang="he">${escapeHTML(item.heTitle)}</span></h4>
     ${item.note ? `<p class="prayer-note">${escapeHTML(item.note)}</p>` : ""}
-    <div class="prayer-block"><h5>Hebrew</h5><p class="hebrew-text" dir="rtl" lang="he">${escapeHTML(item.hebrew).replace(/\\n/g, "<br>")}</p></div>
-    <div class="prayer-block"><h5>English translation</h5><p class="english-text">${escapeHTML(item.english).replace(/\\n/g, "<br>")}</p></div>
+    <div class="prayer-block"><h5>Hebrew</h5><p class="hebrew-text" dir="rtl" lang="he">${escapeHTML(item.hebrew).replace(/\n/g, "<br>")}</p></div>
+    <div class="prayer-block"><h5>English translation</h5><p class="english-text">${escapeHTML(item.english).replace(/\n/g, "<br>")}</p></div>
   </section>`;
 }
 function render() {
