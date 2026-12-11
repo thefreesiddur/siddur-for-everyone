@@ -172,6 +172,10 @@ function render() {
     content += window.prayerContentData.tefillin[state.edition].map(renderPrayer).join("");
     content += `<p class="content-status">This first bundled section contains the relevant blessing or blessings; Baruch Shem appears only in the Ashkenazi sequence. The accompanying preparatory kavvanah and the full Torah passages associated with tefillin are still being checked and will be added separately.</p>`;
     prayerContent.innerHTML = content;
+  } else if (state.service === "shacharit" && state.section === 3) {
+    content += `<p class="section-intro">Opening synagogue prayers bundled for offline reading. The Hodu sequence and following passages are being added as a separate verified batch.</p>`;
+    content += window.prayerContentData.shacharitOpening.map(renderPrayer).join("");
+    prayerContent.innerHTML = content;
   } else if (state.service === "mincha" && state.section === 0) {
     content += `<p class="section-intro">The complete weekday Mincha Ashrei passage, bundled for offline reading.</p>`;
     content += window.prayerContentData.minchaAshrei.map(renderPrayer).join("");
