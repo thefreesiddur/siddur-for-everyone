@@ -241,7 +241,7 @@ function sectionMarkup(serviceKey, index, includeHeading = true) {
   } else if (serviceKey === "shacharit" && index === 2) {
     content += `<p class="section-intro">Tefillin blessings. Chabad and Ashkenazi customs differ in whether a second blessing is recited over the head tefillin.</p>` + window.prayerContentData.tefillin[state.edition].map(renderPrayer).join("") + `<p class="content-status">The accompanying preparatory kavvanah and full Torah passages associated with tefillin are still being checked and will be added separately.</p>`;
   } else if (serviceKey === "shacharit" && index === 3) {
-    content += `<p class="section-intro">Opening synagogue prayers bundled for offline reading. The Hodu sequence and following passages are being added separately.</p>` + window.prayerContentData.shacharitOpening.map(renderPrayer).join("");
+    content += `<p class="section-intro">Opening synagogue prayers and the Hodu song of thanksgiving, bundled for offline reading.</p>` + window.prayerContentData.shacharitOpening.map(renderPrayer).join("") + window.prayerContentData.shacharitHodu.map(renderPrayer).join("");
   } else if (serviceKey === "mincha" && index === 0) {
     content += `<p class="section-intro">The weekday Mincha Ashrei passage, bundled for offline reading.</p>` + window.prayerContentData.minchaAshrei.map(renderPrayer).join("");
   } else if (serviceKey === "kaddish") {
