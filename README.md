@@ -56,3 +56,14 @@ The English renderings in the app are original translations for this project. Nu
 The Shacharit **Tzitzit and Tallit** section is now bundled locally in `prayer-content.js` rather than loaded from Sefaria at runtime. It includes the tzitzit blessing, tallit blessing, and Psalm 36:8–11, with original English renderings. The bundled file is loaded before the app and included in the service-worker cache, so this section is available offline after the updated app shell is installed.
 
 Hebrew text reference: [Sefaria — Siddur Ashkenaz, Weekday Shacharit, Preparatory Prayers, Tallit](https://www.sefaria.org/Siddur_Ashkenaz%2C_Weekday%2C_Shacharit%2C_Preparatory_Prayers%2C_Tallit). Sefaria identifies the digitized Hebrew text source as CC-BY. The English renderings in this project are original. The content is shared core wording; practice and placement may vary between communities.
+
+
+### Tefillin prayers — first bundled milestone
+
+The Tefillin section now includes the core blessings as bundled content, with separate Chabad and Ashkenazi forms. Chabad normally uses one blessing for both arm and head tefillin when they are put on consecutively; the Ashkenazi presentation here includes the second blessing for the head tefillin and the customary *Baruch Shem* response. The section is explicitly marked as still in progress: the preparatory *L'shem yichud* and associated Torah passages have not yet been added.
+
+Sources consulted:
+- [Sefaria — Siddur Ashkenaz, Weekday Shacharit, Preparatory Prayers, Tefillin](https://www.sefaria.org/Siddur_Ashkenaz%2C_Weekday%2C_Shacharit%2C_Preparatory_Prayers%2C_Tefillin)
+- [Chabad.org — What You Need to Know About Putting On and Taking Off Tefillin](https://www.chabad.org/library/article_cdo/aid/7264099/jewish/What-You-Need-to-Know-About-Putting-On-and-Taking-Off-Tefillin.htm)
+
+The English renderings in this project are original. These are prayer-text references, not personal halachic instructions; follow the custom of your community and rabbi.
