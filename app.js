@@ -53,7 +53,89 @@ const morningBlessings = [
     note: "A prayer of gratitude for the soul.",
     hebrew: "אֱלֹהַי, נְשָׁמָה שֶׁנָּתַתָּ בִּי טְהוֹרָה הִיא. אַתָּה בְרָאתָהּ, אַתָּה יְצַרְתָּהּ, אַתָּה נְפַחְתָּהּ בִּי, וְאַתָּה מְשַׁמְּרָהּ בְּקִרְבִּי. וְאַתָּה עָתִיד לִטְּלָהּ מִמֶּנִּי וּלְהַחֲזִירָהּ בִּי לֶעָתִיד לָבוֹא. כָּל זְמַן שֶׁהַנְּשָׁמָה בְּקִרְבִּי מוֹדֶה אֲנִי לְפָנֶיךָ יְיָ אֱלֹהַי וֵאלֹהֵי אֲבוֹתַי, רִבּוֹן כָּל הַמַּעֲשִׂים, אֲדוֹן כָּל הַנְּשָׁמוֹת. בָּרוּךְ אַתָּה יְיָ, הַמַּחֲזִיר נְשָׁמוֹת לִפְגָרִים מֵתִים.",
     english: "My God, the soul You placed within me is pure. You created it, You formed it, You breathed it into me, and You preserve it within me. In the future You will take it from me and restore it to me in the time to come. As long as the soul is within me, I give thanks before You, Adonai my God and God of my ancestors, Master of all works, Sovereign of all souls. Blessed are You, Adonai, who restores souls to lifeless bodies."
+  },
+  {
+    title: "Hanoten Lasechvi Vinah",
+    heTitle: "הַנּוֹתֵן לַשֶּׂכְוִי בִינָה",
+    note: "The blessing for the understanding given to the heart to distinguish day from night.",
+    hebrew: "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, הַנּוֹתֵן לַשֶּׂכְוִי בִינָה לְהַבְחִין בֵּין יוֹם וּבֵין לָיְלָה.",
+    english: "Blessed are You, Adonai our God, Sovereign of the universe, who gives the heart understanding to distinguish between day and night."
+  },
+  {
+    title: "Pokeach Ivrim",
+    heTitle: "פּוֹקֵחַ עִוְרִים",
+    hebrew: "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, פּוֹקֵחַ עִוְרִים.",
+    english: "Blessed are You, Adonai our God, Sovereign of the universe, who gives sight to the blind."
+  },
+  {
+    title: "Matir Asurim",
+    heTitle: "מַתִּיר אֲסוּרִים",
+    hebrew: "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, מַתִּיר אֲסוּרִים.",
+    english: "Blessed are You, Adonai our God, Sovereign of the universe, who frees those who are bound."
+  },
+  {
+    title: "Zokef Kefufim",
+    heTitle: "זוֹקֵף כְּפוּפִים",
+    hebrew: "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, זוֹקֵף כְּפוּפִים.",
+    english: "Blessed are You, Adonai our God, Sovereign of the universe, who straightens those who are bent."
+  },
+  {
+    title: "Malbish Arumim",
+    heTitle: "מַלְבִּישׁ עֲרֻמִּים",
+    hebrew: "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, מַלְבִּישׁ עֲרֻמִּים.",
+    english: "Blessed are You, Adonai our God, Sovereign of the universe, who clothes the naked."
+  },
+  {
+    title: "Roka Ha'aretz Al Hamayim",
+    heTitle: "רוֹקַע הָאָרֶץ עַל הַמָּיִם",
+    hebrew: "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, רוֹקַע הָאָרֶץ עַל הַמָּיִם.",
+    english: "Blessed are You, Adonai our God, Sovereign of the universe, who spreads the earth over the waters."
+  },
+  {
+    title: "Hamechin Mitzadei Gaver",
+    heTitle: "הַמֵּכִין מִצְעֲדֵי גָבֶר",
+    hebrew: "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, הַמֵּכִין מִצְעֲדֵי גָבֶר.",
+    english: "Blessed are You, Adonai our God, Sovereign of the universe, who guides the steps of human beings."
+  },
+  {
+    title: "She'asah Li Kol Tzorki",
+    heTitle: "שֶׁעָשָׂה לִי כָּל צָרְכִּי",
+    note: "Traditionally associated with putting on shoes; its recitation follows the practice of one's community.",
+    hebrew: "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, שֶׁעָשָׂה לִי כָּל צָרְכִּי.",
+    english: "Blessed are You, Adonai our God, Sovereign of the universe, who provides all my needs."
+  },
+  {
+    title: "Ozer Yisrael Bigvurah",
+    heTitle: "אוֹזֵר יִשְׂרָאֵל בִּגְבוּרָה",
+    hebrew: "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אוֹזֵר יִשְׂרָאֵל בִּגְבוּרָה.",
+    english: "Blessed are You, Adonai our God, Sovereign of the universe, who girds Israel with strength."
+  },
+  {
+    title: "Oter Yisrael Betifarah",
+    heTitle: "עוֹטֵר יִשְׂרָאֵל בְּתִפְאָרָה",
+    hebrew: "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, עוֹטֵר יִשְׂרָאֵל בְּתִפְאָרָה.",
+    english: "Blessed are You, Adonai our God, Sovereign of the universe, who crowns Israel with splendor."
+  },
+  {
+    title: "Birkat HaTorah — La'asok Bedivrei Torah",
+    heTitle: "לַעֲסוֹק בְּדִבְרֵי תוֹרָה",
+    note: "The first blessing before Torah study.",
+    hebrew: "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לַעֲסוֹק בְּדִבְרֵי תוֹרָה.",
+    english: "Blessed are You, Adonai our God, Sovereign of the universe, who has made us holy through Your commandments and instructed us to engage in words of Torah."
+  },
+  {
+    title: "Birkat HaTorah — Veha'arev Na",
+    heTitle: "וְהַעֲרֶב נָא",
+    hebrew: "וְהַעֲרֶב נָא יְיָ אֱלֹהֵינוּ אֶת דִּבְרֵי תוֹרָתְךָ בְּפִינוּ וּבְפִיפִיּוֹת עַמְּךָ בֵּית יִשְׂרָאֵל, וְנִהְיֶה אֲנַחְנוּ וְצֶאֱצָאֵינוּ וְצֶאֱצָאֵי צֶאֱצָאֵינוּ וְצֶאֱצָאֵי עַמְּךָ בֵּית יִשְׂרָאֵל, כֻּלָּנוּ יוֹדְעֵי שְׁמֶךָ וְלוֹמְדֵי תוֹרָתֶךָ לִשְׁמָהּ. בָּרוּךְ אַתָּה יְיָ, הַמְלַמֵּד תּוֹרָה לְעַמּוֹ יִשְׂרָאֵל.",
+    english: "Please, Adonai our God, make the words of Your Torah sweet in our mouths and in the mouths of Your people, the House of Israel. May we, our descendants, and the descendants of Your people, all know Your Name and study Your Torah for its own sake. Blessed are You, Adonai, who teaches Torah to Your people Israel."
+  },
+  {
+    title: "Birkat HaTorah — Asher Bachar Banu",
+    heTitle: "אֲשֶׁר בָּחַר בָּנוּ",
+    hebrew: "בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר בָּחַר בָּנוּ מִכָּל הָעַמִּים וְנָתַן לָנוּ אֶת תּוֹרָתוֹ. בָּרוּךְ אַתָּה יְיָ, נוֹתֵן הַתּוֹרָה.",
+    english: "Blessed are You, Adonai our God, Sovereign of the universe, who chose us from among all peoples and gave us the Torah. Blessed are You, Adonai, who gives the Torah."
   }
+
 ];
 
 
@@ -153,7 +235,7 @@ function sectionMarkup(serviceKey, index, includeHeading = true) {
     ? `<section class="continuous-section" id="section-${serviceKey}-${index}"><p class="eyebrow">${editionInfo[state.edition].title.toUpperCase()} EDITION · ${service.en.toUpperCase()}</p><h3>${escapeHTML(section)}</h3><p class="hebrew-label" dir="rtl" lang="he">${service.he}</p>`
     : "";
   if (serviceKey === "shacharit" && index === 0) {
-    content += `<p class="section-intro">Opening blessings. Hebrew with vowel points is followed by an English translation.</p>` + morningBlessings.map(renderPrayer).join("");
+    content += `<p class="section-intro">The weekday morning blessings and Torah blessings. Hebrew with vowel points is followed by an English translation.</p>` + morningBlessings.map(renderPrayer).join("");
   } else if (serviceKey === "shacharit" && index === 1) {
     content += `<p class="section-intro">Tzitzit and tallit blessings. These core blessings are bundled in the app and available offline.</p>` + window.prayerContentData.shared.tzitzitTallit.map(renderPrayer).join("");
   } else if (serviceKey === "shacharit" && index === 2) {
