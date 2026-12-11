@@ -394,6 +394,10 @@ function render() {
     content += `<p class="section-intro">Opening blessings. Hebrew with vowel points is followed by an English translation.</p>`;
     content += morningBlessings.map(renderPrayer).join("");
     prayerContent.innerHTML = content;
+  } else if (state.service === "shacharit" && state.section === 1) {
+    content += `<p class="section-intro">Tzitzit and tallit blessings. These core blessings are bundled in the app and available offline.</p>`;
+    content += window.prayerContentData.shared.tzitzitTallit.map(renderPrayer).join("");
+    prayerContent.innerHTML = content;
   } else if (state.service === "kaddish") {
     content += `<p class="section-intro">The four Kaddish forms in the selected nusach.</p>`;
     content += renderPrayer(kaddishTexts[state.edition][state.section]);
