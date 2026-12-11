@@ -401,7 +401,7 @@ function render() {
   } else if (state.service === "shacharit" && state.section === 2) {
     content += `<p class="section-intro">Tefillin blessings. The Chabad and Ashkenazi customs differ in whether a second blessing is recited over the head tefillin.</p>`;
     content += window.prayerContentData.tefillin[state.edition].map(renderPrayer).join("");
-    content += `<p class="content-status">This first bundled section contains the blessings and the Baruch Shem response. The accompanying preparatory kavvanah and the full Torah passages associated with tefillin are still being checked and will be added separately.</p>`;
+    content += `<p class="content-status">This first bundled section contains the relevant blessing or blessings; Baruch Shem appears only in the Ashkenazi sequence. The accompanying preparatory kavvanah and the full Torah passages associated with tefillin are still being checked and will be added separately.</p>`;
     prayerContent.innerHTML = content;
   } else if (state.service === "kaddish") {
     content += `<p class="section-intro">The four Kaddish forms in the selected nusach.</p>`;
