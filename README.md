@@ -36,3 +36,16 @@ Upload the contents of this folder to an HTTPS static host. Once hosted over HTT
 
 ## First real-text milestone
 The Morning Blessings section now includes Modeh Ani, Al Netilat Yadayim, Asher Yatzar, and Elohai Neshamah in Hebrew with vowel points and original English renderings. Other sections are visibly marked as not yet published instead of displaying placeholder prayers. These opening prayers are shared core texts; nusach-specific variants and the remaining service sections still require source-by-source review before release.
+
+
+## Kaddish section
+This build adds Chabad and Ashkenazi texts for Chatzi Kaddish, Kaddish Shalem, Kaddish Yatom, and Kaddish D'Rabbanan, with Hebrew and English. Please have a local rav or siddur editor review nusach and seasonal customs before public release.
+
+### Text references used for the Kaddish section
+- Chabad.org, “Mourner's Kaddish in Hebrew & English”: https://www.chabad.org/library/article_cdo/aid/371110/jewish/Kaddish-in-Hebrew-English.htm
+- Chabad.org, “Kaddish D'Rabanan”: https://www.chabad.org/library/article_cdo/aid/389652/jewish/Kaddish-DRabanan.htm
+- Sefaria, Siddur Ashkenaz — Half Kaddish: https://www.sefaria.org/Siddur_Ashkenaz%2C_Kaddish
+- Sefaria, Siddur Ashkenaz — Kaddish d'Rabbanan: https://www.sefaria.org/Siddur_Ashkenaz%2C_Kaddish%2C_Kaddish_d'Rabbanan
+- Sefaria, Siddur Ashkenaz — Kaddish Shalem: https://www.sefaria.org/Siddur_Ashkenaz%2C_Weekday%2C_Shacharit%2C_Concluding_Prayers%2C_Kaddish_Shalem
+
+The English renderings in the app are original translations for this project. Nusach and seasonal customs can vary by community; have a local rabbi or siddur editor review before public release. In particular, the Ten Days of Repentance and special services may require wording changes not yet implemented here.

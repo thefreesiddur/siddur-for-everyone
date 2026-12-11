@@ -74,3 +74,9 @@ dialog h2{font-size:32px}.about-dedication{background:#f4f0e7;border-radius:10px
 .content-status{margin-top:22px;padding:18px;border:1px solid var(--line);border-radius:10px;background:#faf9f6;color:#596579}
 .content-status strong{color:var(--navy)}
 .content-status p{margin:7px 0 0;font-size:14px}
+
+/* Four service choices, including the dedicated Kaddish section */
+.service-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hebrew-text,.english-text{white-space:normal}
+.hebrew-text br,.english-text br{display:block;content:"";margin-top:.45em}
+@media(max-width:760px){.service-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}

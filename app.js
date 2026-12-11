@@ -11,6 +11,10 @@ const services = {
   maariv: {
     en: "Maariv", he: "מַעֲרִיב",
     sections: ["Shema and its blessings", "Amidah", "Aleinu"]
+  },
+  kaddish: {
+    en: "Kaddish", he: "קַדִּישׁ",
+    sections: ["Chatzi Kaddish (Half Kaddish)", "Kaddish Shalem (Full Kaddish)", "Kaddish Yatom (Mourner’s Kaddish)", "Kaddish D’Rabbanan (Rabbis’ Kaddish)"]
   }
 };
 const editionInfo = {
@@ -51,6 +55,65 @@ const morningBlessings = [
   }
 ];
 
+
+// Kaddish texts: Chabad and Ashkenazi nuschaot are kept distinct.
+// Congregational responses are identified in the English notes; Hebrew prayer text
+// is presented with nikud. Seasonal substitutions are explained in the notes.
+const kaddishTexts = {
+  chabad: [
+    {
+      title: "Chatzi Kaddish (Half Kaddish)", heTitle: "חֲצִי קַדִּישׁ",
+      note: "The opening Kaddish, recited by the prayer leader at designated points. The congregation answers Amen after the opening and after “וְאִמְרוּ אָמֵן,” and joins the response “יְהֵא שְׁמֵהּ רַבָּא.”",
+      hebrew: "יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא.\\nבְּעָלְמָא דִּי בְרָא כִרְעוּתֵהּ, וְיַמְלִיךְ מַלְכוּתֵהּ, וְיַצְמַח פּוּרְקָנֵהּ וִיקָרֵב מְשִׁיחֵהּ.\\nבְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל בֵּית יִשְׂרָאֵל, בַּעֲגָלָא וּבִזְמַן קָרִיב, וְאִמְרוּ אָמֵן.\\nיְהֵא שְׁמֵהּ רַבָּא מְבָרַךְ לְעָלַם וּלְעָלְמֵי עָלְמַיָּא.\\nיִתְבָּרַךְ וְיִשְׁתַּבַּח וְיִתְפָּאַר וְיִתְרוֹמַם וְיִתְנַשֵּׂא וְיִתְהַדָּר וְיִתְעַלֶּה וְיִתְהַלָּל שְׁמֵהּ דְּקֻדְשָׁא בְּרִיךְ הוּא.\\nלְעֵלָּא מִן כָּל בִּרְכָתָא וְשִׁירָתָא, תֻּשְׁבְּחָתָא וְנֶחָמָתָא דַּאֲמִירָן בְּעָלְמָא, וְאִמְרוּ אָמֵן.",
+      english: "Exalted and sanctified be His great Name.\\nIn the world which He created according to His will; may He establish His kingdom, bring forth His redemption, and bring near the coming of His anointed one.\\nIn your lifetime and in your days, and in the lifetime of the entire House of Israel, speedily and soon; and say, Amen.\\nMay His great Name be blessed forever and for all eternity.\\nBlessed, praised, glorified, exalted, uplifted, honored, elevated, and lauded be the Name of the Holy One, blessed is He.\\nAbove all blessings, songs, praises, and consolations spoken in the world; and say, Amen."
+    },
+    {
+      title: "Kaddish Shalem (Full Kaddish)", heTitle: "קַדִּישׁ שָׁלֵם",
+      note: "The full Kaddish includes the additional “תִּתְקַבַּל” passage, asking that the prayers of Israel be accepted. The prayer leader recites it; the congregation responds at the indicated points.",
+      hebrew: "יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא.\\nבְּעָלְמָא דִּי בְרָא כִרְעוּתֵהּ, וְיַמְלִיךְ מַלְכוּתֵהּ, וְיַצְמַח פּוּרְקָנֵהּ וִיקָרֵב מְשִׁיחֵהּ.\\nבְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל בֵּית יִשְׂרָאֵל, בַּעֲגָלָא וּבִזְמַן קָרִיב, וְאִמְרוּ אָמֵן.\\nיְהֵא שְׁמֵהּ רַבָּא מְבָרַךְ לְעָלַם וּלְעָלְמֵי עָלְמַיָּא.\\nיִתְבָּרַךְ וְיִשְׁתַּבַּח וְיִתְפָּאַר וְיִתְרוֹמַם וְיִתְנַשֵּׂא וְיִתְהַדָּר וְיִתְעַלֶּה וְיִתְהַלָּל שְׁמֵהּ דְּקֻדְשָׁא בְּרִיךְ הוּא.\\nלְעֵלָּא מִן כָּל בִּרְכָתָא וְשִׁירָתָא, תֻּשְׁבְּחָתָא וְנֶחָמָתָא דַּאֲמִירָן בְּעָלְמָא, וְאִמְרוּ אָמֵן.\\nתִּתְקַבַּל צְלוֹתְהוֹן וּבָעוּתְהוֹן דְּכָל בֵּית יִשְׂרָאֵל קֳדָם אֲבוּהוֹן דִּי בִשְׁמַיָּא, וְאִמְרוּ אָמֵן.\\nיְהֵא שְׁלָמָא רַבָּא מִן שְׁמַיָּא וְחַיִּים טוֹבִים עָלֵינוּ וְעַל כָּל יִשְׂרָאֵל, וְאִמְרוּ אָמֵן.\\nעֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵינוּ וְעַל כָּל יִשְׂרָאֵל, וְאִמְרוּ אָמֵן.",
+      english: "Exalted and sanctified be His great Name.\\nIn the world which He created according to His will; may He establish His kingdom, bring forth His redemption, and bring near the coming of His anointed one.\\nIn your lifetime and in your days, and in the lifetime of the entire House of Israel, speedily and soon; and say, Amen.\\nMay His great Name be blessed forever and for all eternity.\\nBlessed, praised, glorified, exalted, uplifted, honored, elevated, and lauded be the Name of the Holy One, blessed is He.\\nAbove all blessings, songs, praises, and consolations spoken in the world; and say, Amen.\\nMay the prayers and supplications of the entire House of Israel be accepted before their Father in Heaven; and say, Amen.\\nMay there be abundant peace from Heaven and good life for us and for all Israel; and say, Amen.\\nMay He who makes peace in His heavens make peace for us and for all Israel; and say, Amen."
+    },
+    {
+      title: "Kaddish Yatom (Mourner’s Kaddish)", heTitle: "קַדִּישׁ יָתוֹם",
+      note: "The Mourner’s Kaddish is recited by mourners at designated points of the service in the presence of a minyan. Chabad wording includes “וְיַצְמַח פּוּרְקָנֵהּ וִיקָרֵב מְשִׁיחֵהּ.”",
+      hebrew: "יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא.\\nבְּעָלְמָא דִּי בְרָא כִרְעוּתֵהּ, וְיַמְלִיךְ מַלְכוּתֵהּ, וְיַצְמַח פּוּרְקָנֵהּ וִיקָרֵב מְשִׁיחֵהּ.\\nבְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל בֵּית יִשְׂרָאֵל, בַּעֲגָלָא וּבִזְמַן קָרִיב, וְאִמְרוּ אָמֵן.\\nיְהֵא שְׁמֵהּ רַבָּא מְבָרַךְ לְעָלַם וּלְעָלְמֵי עָלְמַיָּא.\\nיִתְבָּרַךְ וְיִשְׁתַּבַּח וְיִתְפָּאַר וְיִתְרוֹמַם וְיִתְנַשֵּׂא וְיִתְהַדָּר וְיִתְעַלֶּה וְיִתְהַלָּל שְׁמֵהּ דְּקֻדְשָׁא בְּרִיךְ הוּא.\\nלְעֵלָּא מִן כָּל בִּרְכָתָא וְשִׁירָתָא, תֻּשְׁבְּחָתָא וְנֶחָמָתָא דַּאֲמִירָן בְּעָלְמָא, וְאִמְרוּ אָמֵן.\\nיְהֵא שְׁלָמָא רַבָּא מִן שְׁמַיָּא וְחַיִּים טוֹבִים עָלֵינוּ וְעַל כָּל יִשְׂרָאֵל, וְאִמְרוּ אָמֵן.\\nעֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵינוּ וְעַל כָּל יִשְׂרָאֵל, וְאִמְרוּ אָמֵן.",
+      english: "Exalted and sanctified be His great Name.\\nIn the world which He created according to His will; may He establish His kingdom, bring forth His redemption, and bring near the coming of His anointed one.\\nIn your lifetime and in your days, and in the lifetime of the entire House of Israel, speedily and soon; and say, Amen.\\nMay His great Name be blessed forever and for all eternity.\\nBlessed, praised, glorified, exalted, uplifted, honored, elevated, and lauded be the Name of the Holy One, blessed is He.\\nAbove all blessings, songs, praises, and consolations spoken in the world; and say, Amen.\\nMay there be abundant peace from Heaven and good life for us and for all Israel; and say, Amen.\\nMay He who makes peace in His heavens make peace for us and for all Israel; and say, Amen."
+    },
+    {
+      title: "Kaddish D’Rabbanan (Rabbis’ Kaddish)", heTitle: "קַדִּישׁ דְּרַבָּנָן",
+      note: "Recited after passages of Torah study at designated points. This version includes the complete paragraph beginning עַל יִשְׂרָאֵל וְעַל רַבָּנָן. In the Chabad wording, the opening also includes the redemption and Moshiach phrase.",
+      hebrew: "יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא.\\nבְּעָלְמָא דִּי בְרָא כִרְעוּתֵהּ, וְיַמְלִיךְ מַלְכוּתֵהּ, וְיַצְמַח פּוּרְקָנֵהּ וִיקָרֵב מְשִׁיחֵהּ.\\nבְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל בֵּית יִשְׂרָאֵל, בַּעֲגָלָא וּבִזְמַן קָרִיב, וְאִמְרוּ אָמֵן.\\nיְהֵא שְׁמֵהּ רַבָּא מְבָרַךְ לְעָלַם וּלְעָלְמֵי עָלְמַיָּא.\\nיִתְבָּרַךְ וְיִשְׁתַּבַּח וְיִתְפָּאַר וְיִתְרוֹמַם וְיִתְנַשֵּׂא וְיִתְהַדָּר וְיִתְעַלֶּה וְיִתְהַלָּל שְׁמֵהּ דְּקֻדְשָׁא בְּרִיךְ הוּא.\\nלְעֵלָּא מִן כָּל בִּרְכָתָא וְשִׁירָתָא, תֻּשְׁבְּחָתָא וְנֶחָמָתָא דַּאֲמִירָן בְּעָלְמָא, וְאִמְרוּ אָמֵן.\\nעַל יִשְׂרָאֵל וְעַל רַבָּנָן, וְעַל תַּלְמִידֵיהוֹן וְעַל כָּל תַּלְמִידֵי תַּלְמִידֵיהוֹן, וְעַל כָּל מָאן דְּעָסְקִין בְּאוֹרַיְתָא, דִּי בְאַתְרָא הָדֵין וְדִי בְכָל אֲתַר וַאֲתַר. יְהֵא לְהוֹן וּלְכוֹן שְׁלָמָא רַבָּא, חִנָּא וְחִסְדָּא וְרַחֲמִין, וְחַיִּין אֲרִיכִין, וּמְזוֹנָא רְוִיחָא וּפוּרְקָנָא, מִן קֳדָם אֲבוּהוֹן דְּבִשְׁמַיָּא, וְאִמְרוּ אָמֵן.\\nיְהֵא שְׁלָמָא רַבָּא מִן שְׁמַיָּא וְחַיִּים טוֹבִים עָלֵינוּ וְעַל כָּל יִשְׂרָאֵל, וְאִמְרוּ אָמֵן.\\nעֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵינוּ וְעַל כָּל יִשְׂרָאֵל, וְאִמְרוּ אָמֵן.",
+      english: "Exalted and sanctified be His great Name.\\nIn the world which He created according to His will; may He establish His kingdom, bring forth His redemption, and bring near the coming of His anointed one.\\nIn your lifetime and in your days, and in the lifetime of the entire House of Israel, speedily and soon; and say, Amen.\\nMay His great Name be blessed forever and for all eternity.\\nBlessed, praised, glorified, exalted, uplifted, honored, elevated, and lauded be the Name of the Holy One, blessed is He.\\nAbove all blessings, songs, praises, and consolations spoken in the world; and say, Amen.\\nUpon Israel, upon the sages, their disciples, the disciples of their disciples, and all who occupy themselves with Torah, here and everywhere: may there be abundant peace, grace, kindness, compassion, long life, ample sustenance, and deliverance for them and for you, from their Father in Heaven; and say, Amen.\\nMay there be abundant peace from Heaven and good life for us and for all Israel; and say, Amen.\\nMay He who makes peace in His heavens make peace for us and for all Israel; and say, Amen."
+    }
+  ],
+  ashkenaz: [
+    {
+      title: "Chatzi Kaddish (Half Kaddish)", heTitle: "חֲצִי קַדִּישׁ",
+      note: "The opening Kaddish, recited by the prayer leader at designated points. The congregation answers Amen after the opening and after “וְאִמְרוּ אָמֵן,” and joins the response “יְהֵא שְׁמֵהּ רַבָּא.”",
+      hebrew: "יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא.\\nבְּעָלְמָא דִּי בְרָא כִרְעוּתֵהּ, וְיַמְלִיךְ מַלְכוּתֵהּ.\\nבְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל בֵּית יִשְׂרָאֵל, בַּעֲגָלָא וּבִזְמַן קָרִיב, וְאִמְרוּ אָמֵן.\\nיְהֵא שְׁמֵהּ רַבָּא מְבָרַךְ לְעָלַם וּלְעָלְמֵי עָלְמַיָּא.\\nיִתְבָּרַךְ וְיִשְׁתַּבַּח וְיִתְפָּאַר וְיִתְרוֹמַם וְיִתְנַשֵּׂא וְיִתְהַדָּר וְיִתְעַלֶּה וְיִתְהַלָּל שְׁמֵהּ דְּקֻדְשָׁא בְּרִיךְ הוּא.\\nלְעֵלָּא מִן כָּל בִּרְכָתָא וְשִׁירָתָא, תֻּשְׁבְּחָתָא וְנֶחָמָתָא דַּאֲמִירָן בְּעָלְמָא, וְאִמְרוּ אָמֵן.",
+      english: "Exalted and sanctified be His great Name.\\nIn the world which He created according to His will; may He establish His kingdom.\\nIn your lifetime and in your days, and in the lifetime of the entire House of Israel, speedily and soon; and say, Amen.\\nMay His great Name be blessed forever and for all eternity.\\nBlessed, praised, glorified, exalted, uplifted, honored, elevated, and lauded be the Name of the Holy One, blessed is He.\\nAbove all blessings, songs, praises, and consolations spoken in the world; and say, Amen."
+    },
+    {
+      title: "Kaddish Shalem (Full Kaddish)", heTitle: "קַדִּישׁ שָׁלֵם",
+      note: "The full Kaddish includes the additional “תִּתְקַבַּל” passage, asking that the prayers of Israel be accepted. The prayer leader recites it; the congregation responds at the indicated points.",
+      hebrew: "יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא.\\nבְּעָלְמָא דִּי בְרָא כִרְעוּתֵהּ, וְיַמְלִיךְ מַלְכוּתֵהּ.\\nבְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל בֵּית יִשְׂרָאֵל, בַּעֲגָלָא וּבִזְמַן קָרִיב, וְאִמְרוּ אָמֵן.\\nיְהֵא שְׁמֵהּ רַבָּא מְבָרַךְ לְעָלַם וּלְעָלְמֵי עָלְמַיָּא.\\nיִתְבָּרַךְ וְיִשְׁתַּבַּח וְיִתְפָּאַר וְיִתְרוֹמַם וְיִתְנַשֵּׂא וְיִתְהַדָּר וְיִתְעַלֶּה וְיִתְהַלָּל שְׁמֵהּ דְּקֻדְשָׁא בְּרִיךְ הוּא.\\nלְעֵלָּא מִן כָּל בִּרְכָתָא וְשִׁירָתָא, תֻּשְׁבְּחָתָא וְנֶחָמָתָא דַּאֲמִירָן בְּעָלְמָא, וְאִמְרוּ אָמֵן.\\nתִּתְקַבַּל צְלוֹתְהוֹן וּבָעוּתְהוֹן דְּכָל בֵּית יִשְׂרָאֵל קֳדָם אֲבוּהוֹן דִּי בִשְׁמַיָּא, וְאִמְרוּ אָמֵן.\\nיְהֵא שְׁלָמָא רַבָּא מִן שְׁמַיָּא וְחַיִּים עָלֵינוּ וְעַל כָּל יִשְׂרָאֵל, וְאִמְרוּ אָמֵן.\\nעוֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵינוּ וְעַל כָּל יִשְׂרָאֵל, וְאִמְרוּ אָמֵן.",
+      english: "Exalted and sanctified be His great Name.\\nIn the world which He created according to His will; may He establish His kingdom.\\nIn your lifetime and in your days, and in the lifetime of the entire House of Israel, speedily and soon; and say, Amen.\\nMay His great Name be blessed forever and for all eternity.\\nBlessed, praised, glorified, exalted, uplifted, honored, elevated, and lauded be the Name of the Holy One, blessed is He.\\nAbove all blessings, songs, praises, and consolations spoken in the world; and say, Amen.\\nMay the prayers and supplications of the entire House of Israel be accepted before their Father in Heaven; and say, Amen.\\nMay there be abundant peace from Heaven and life for us and for all Israel; and say, Amen.\\nMay He who makes peace in His heavens make peace for us and for all Israel; and say, Amen."
+    },
+    {
+      title: "Kaddish Yatom (Mourner’s Kaddish)", heTitle: "קַדִּישׁ יָתוֹם",
+      note: "The Mourner’s Kaddish is recited by mourners at designated points of the service in the presence of a minyan. This Ashkenazi wording does not include the Chabad phrase “וְיַצְמַח פּוּרְקָנֵהּ וִיקָרֵב מְשִׁיחֵהּ.”",
+      hebrew: "יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא.\\nבְּעָלְמָא דִּי בְרָא כִרְעוּתֵהּ, וְיַמְלִיךְ מַלְכוּתֵהּ.\\nבְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל בֵּית יִשְׂרָאֵל, בַּעֲגָלָא וּבִזְמַן קָרִיב, וְאִמְרוּ אָמֵן.\\nיְהֵא שְׁמֵהּ רַבָּא מְבָרַךְ לְעָלַם וּלְעָלְמֵי עָלְמַיָּא.\\nיִתְבָּרַךְ וְיִשְׁתַּבַּח וְיִתְפָּאַר וְיִתְרוֹמַם וְיִתְנַשֵּׂא וְיִתְהַדָּר וְיִתְעַלֶּה וְיִתְהַלָּל שְׁמֵהּ דְּקֻדְשָׁא בְּרִיךְ הוּא.\\nלְעֵלָּא מִן כָּל בִּרְכָתָא וְשִׁירָתָא, תֻּשְׁבְּחָתָא וְנֶחָמָתָא דַּאֲמִירָן בְּעָלְמָא, וְאִמְרוּ אָמֵן.\\nיְהֵא שְׁלָמָא רַבָּא מִן שְׁמַיָּא וְחַיִּים עָלֵינוּ וְעַל כָּל יִשְׂרָאֵל, וְאִמְרוּ אָמֵן.\\nעוֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵינוּ וְעַל כָּל יִשְׂרָאֵל, וְאִמְרוּ אָמֵן.",
+      english: "Exalted and sanctified be His great Name.\\nIn the world which He created according to His will; may He establish His kingdom.\\nIn your lifetime and in your days, and in the lifetime of the entire House of Israel, speedily and soon; and say, Amen.\\nMay His great Name be blessed forever and for all eternity.\\nBlessed, praised, glorified, exalted, uplifted, honored, elevated, and lauded be the Name of the Holy One, blessed is He.\\nAbove all blessings, songs, praises, and consolations spoken in the world; and say, Amen.\\nMay there be abundant peace from Heaven and life for us and for all Israel; and say, Amen.\\nMay He who makes peace in His heavens make peace for us and for all Israel; and say, Amen."
+    },
+    {
+      title: "Kaddish D’Rabbanan (Rabbis’ Kaddish)", heTitle: "קַדִּישׁ דְּרַבָּנָן",
+      note: "Recited after passages of Torah study at designated points. This includes the complete paragraph beginning עַל יִשְׂרָאֵל וְעַל רַבָּנָן.",
+      hebrew: "יִתְגַּדַּל וְיִתְקַדַּשׁ שְׁמֵהּ רַבָּא.\\nבְּעָלְמָא דִּי בְרָא כִרְעוּתֵהּ, וְיַמְלִיךְ מַלְכוּתֵהּ.\\nבְּחַיֵּיכוֹן וּבְיוֹמֵיכוֹן וּבְחַיֵּי דְכָל בֵּית יִשְׂרָאֵל, בַּעֲגָלָא וּבִזְמַן קָרִיב, וְאִמְרוּ אָמֵן.\\nיְהֵא שְׁמֵהּ רַבָּא מְבָרַךְ לְעָלַם וּלְעָלְמֵי עָלְמַיָּא.\\nיִתְבָּרַךְ וְיִשְׁתַּבַּח וְיִתְפָּאַר וְיִתְרוֹמַם וְיִתְנַשֵּׂא וְיִתְהַדָּר וְיִתְעַלֶּה וְיִתְהַלָּל שְׁמֵהּ דְּקֻדְשָׁא בְּרִיךְ הוּא.\\nלְעֵלָּא מִן כָּל בִּרְכָתָא וְשִׁירָתָא, תֻּשְׁבְּחָתָא וְנֶחָמָתָא דַּאֲמִירָן בְּעָלְמָא, וְאִמְרוּ אָמֵן.\\nעַל יִשְׂרָאֵל וְעַל רַבָּנָן, וְעַל תַּלְמִידֵיהוֹן וְעַל כָּל תַּלְמִידֵי תַּלְמִידֵיהוֹן, וְעַל כָּל מָאן דְּעָסְקִין בְּאוֹרַיְתָא, דִּי בְאַתְרָא הָדֵין וְדִי בְכָל אֲתַר וַאֲתַר. יְהֵא לְהוֹן וּלְכוֹן שְׁלָמָא רַבָּא, חִנָּא וְחִסְדָּא וְרַחֲמִין, וְחַיִּין אֲרִיכִין, וּמְזוֹנָא רְוִיחָא וּפוּרְקָנָא, מִן קֳדָם אֲבוּהוֹן דְּבִשְׁמַיָּא, וְאִמְרוּ אָמֵן.\\nיְהֵא שְׁלָמָא רַבָּא מִן שְׁמַיָּא וְחַיִּים עָלֵינוּ וְעַל כָּל יִשְׂרָאֵל, וְאִמְרוּ אָמֵן.\\nעוֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, הוּא יַעֲשֶׂה שָׁלוֹם עָלֵינוּ וְעַל כָּל יִשְׂרָאֵל, וְאִמְרוּ אָמֵן.",
+      english: "Exalted and sanctified be His great Name.\\nIn the world which He created according to His will; may He establish His kingdom.\\nIn your lifetime and in your days, and in the lifetime of the entire House of Israel, speedily and soon; and say, Amen.\\nMay His great Name be blessed forever and for all eternity.\\nBlessed, praised, glorified, exalted, uplifted, honored, elevated, and lauded be the Name of the Holy One, blessed is He.\\nAbove all blessings, songs, praises, and consolations spoken in the world; and say, Amen.\\nUpon Israel, upon the sages, their disciples, the disciples of their disciples, and all who occupy themselves with Torah, here and everywhere: may there be abundant peace, grace, kindness, compassion, long life, ample sustenance, and deliverance for them and for you, from their Father in Heaven; and say, Amen.\\nMay there be abundant peace from Heaven and life for us and for all Israel; and say, Amen.\\nMay He who makes peace in His heavens make peace for us and for all Israel; and say, Amen."
+    }
+  ]
+};
+
 const welcome = document.getElementById("welcome");
 const reader = document.getElementById("reader");
 const prayerContent = document.getElementById("prayerContent");
@@ -74,8 +137,8 @@ function renderPrayer(item) {
   return `<section class="prayer-entry">
     <h4 class="prayer-title">${escapeHTML(item.title)} <span dir="rtl" lang="he">${escapeHTML(item.heTitle)}</span></h4>
     ${item.note ? `<p class="prayer-note">${escapeHTML(item.note)}</p>` : ""}
-    <div class="prayer-block"><h5>Hebrew</h5><p class="hebrew-text" dir="rtl" lang="he">${escapeHTML(item.hebrew)}</p></div>
-    <div class="prayer-block"><h5>English translation</h5><p class="english-text">${escapeHTML(item.english)}</p></div>
+    <div class="prayer-block"><h5>Hebrew</h5><p class="hebrew-text" dir="rtl" lang="he">${escapeHTML(item.hebrew).replace(/\\n/g, "<br>")}</p></div>
+    <div class="prayer-block"><h5>English translation</h5><p class="english-text">${escapeHTML(item.english).replace(/\\n/g, "<br>")}</p></div>
   </section>`;
 }
 function render() {
@@ -94,6 +157,9 @@ function render() {
   if (state.service === "shacharit" && state.section === 0) {
     content += `<p class="section-intro">Opening prayers for the morning. The Hebrew text is presented with vowel points (ניקוד), followed by an English translation.</p>`;
     content += morningBlessings.map(renderPrayer).join("");
+  } else if (state.service === "kaddish") {
+    content += `<p class="section-intro">Four distinct Kaddish texts, with the wording for the selected nusach. Hebrew with nikud is followed by an English translation.</p>`;
+    content += renderPrayer(kaddishTexts[state.edition][state.section]);
   } else {
     content += `<div class="content-status"><strong>This section is not published yet.</strong><p>We are adding and checking the complete prayer text for this section. We have intentionally removed the sample text rather than show something that is not a real prayer.</p></div>`;
   }
