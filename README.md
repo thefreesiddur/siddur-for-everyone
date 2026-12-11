@@ -1,6 +1,6 @@
-# A Siddur for Everyone | סידור לכולם
+# אבג Siddur | סידור אבג
 
-A starter Progressive Web App (PWA) for a free Hebrew/English daily siddur with Chabad and Ashkenazi editions.
+A Progressive Web App (PWA) for a free Hebrew/English daily siddur with Chabad and Ashkenazi editions.
 
 ## Current prototype
 - Responsive opening screen and dedication:
