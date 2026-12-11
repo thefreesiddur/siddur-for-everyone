@@ -1,4 +1,4 @@
-const state = { edition: "chabad", service: "shacharit", section: 0, textSize: 1.18 };
+const state = { edition: "chabad", service: "shacharit", section: 0, textSize: 1.18, readMode: "section" };
 const services = {
   shacharit: {
     en: "Shacharit", he: "שַׁחֲרִית",
@@ -146,6 +146,29 @@ function renderPrayer(item) {
     <div class="prayer-block"><h5>English translation</h5><p class="english-text">${escapeHTML(item.english).replace(/\n/g, "<br>")}</p></div>
   </section>`;
 }
+function sectionMarkup(serviceKey, index, includeHeading = true) {
+  const service = services[serviceKey];
+  const section = service.sections[index];
+  let content = includeHeading
+    ? `<section class="continuous-section" id="section-${serviceKey}-${index}"><p class="eyebrow">${editionInfo[state.edition].title.toUpperCase()} EDITION · ${service.en.toUpperCase()}</p><h3>${escapeHTML(section)}</h3><p class="hebrew-label" dir="rtl" lang="he">${service.he}</p>`
+    : "";
+  if (serviceKey === "shacharit" && index === 0) {
+    content += `<p class="section-intro">Opening blessings. Hebrew with vowel points is followed by an English translation.</p>` + morningBlessings.map(renderPrayer).join("");
+  } else if (serviceKey === "shacharit" && index === 1) {
+    content += `<p class="section-intro">Tzitzit and tallit blessings. These core blessings are bundled in the app and available offline.</p>` + window.prayerContentData.shared.tzitzitTallit.map(renderPrayer).join("");
+  } else if (serviceKey === "shacharit" && index === 2) {
+    content += `<p class="section-intro">Tefillin blessings. Chabad and Ashkenazi customs differ in whether a second blessing is recited over the head tefillin.</p>` + window.prayerContentData.tefillin[state.edition].map(renderPrayer).join("") + `<p class="content-status">The accompanying preparatory kavvanah and full Torah passages associated with tefillin are still being checked and will be added separately.</p>`;
+  } else if (serviceKey === "shacharit" && index === 3) {
+    content += `<p class="section-intro">Opening synagogue prayers bundled for offline reading. The Hodu sequence and following passages are being added separately.</p>` + window.prayerContentData.shacharitOpening.map(renderPrayer).join("");
+  } else if (serviceKey === "mincha" && index === 0) {
+    content += `<p class="section-intro">The weekday Mincha Ashrei passage, bundled for offline reading.</p>` + window.prayerContentData.minchaAshrei.map(renderPrayer).join("");
+  } else if (serviceKey === "kaddish") {
+    content += `<p class="section-intro">The four Kaddish forms in the selected nusach.</p>` + renderPrayer(kaddishTexts[state.edition][index]);
+  } else {
+    content += `<div class="content-status"><strong>This prayer section is not bundled yet.</strong><p>We are preparing its complete Hebrew text and English translation. It will appear here when its verified offline prayer file is added. This app does not load prayer text from an outside service.</p></div>`;
+  }
+  return includeHeading ? content + "</section>" : content;
+}
 function render() {
   const service = services[state.service];
   document.querySelectorAll(".service-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.service === state.service));
@@ -154,42 +177,31 @@ function render() {
     const btn = document.createElement("button");
     btn.className = "section-link" + (i === state.section ? " active" : "");
     btn.textContent = name;
-    btn.addEventListener("click", () => { state.section = i; render(); });
+    btn.addEventListener("click", () => {
+      state.section = i;
+      if (state.readMode === "continuous") {
+        render();
+        document.getElementById("section-" + state.service + "-" + i)?.scrollIntoView({behavior:"smooth",block:"start"});
+      } else {
+        render();
+        window.scrollTo({top:document.querySelector(".reader-layout").offsetTop - 12,behavior:"smooth"});
+      }
+    });
     sectionLinks.appendChild(btn);
   });
-  const section = service.sections[state.section];
-  let content = `<p class="eyebrow">${editionInfo[state.edition].title.toUpperCase()} EDITION · ${service.en.toUpperCase()}</p><h3>${escapeHTML(section)}</h3><p class="hebrew-label" dir="rtl" lang="he">${service.he}</p>`;
-  if (state.service === "shacharit" && state.section === 0) {
-    content += `<p class="section-intro">Opening blessings. Hebrew with vowel points is followed by an English translation.</p>`;
-    content += morningBlessings.map(renderPrayer).join("");
-    prayerContent.innerHTML = content;
-  } else if (state.service === "shacharit" && state.section === 1) {
-    content += `<p class="section-intro">Tzitzit and tallit blessings. These core blessings are bundled in the app and available offline.</p>`;
-    content += window.prayerContentData.shared.tzitzitTallit.map(renderPrayer).join("");
-    prayerContent.innerHTML = content;
-  } else if (state.service === "shacharit" && state.section === 2) {
-    content += `<p class="section-intro">Tefillin blessings. The Chabad and Ashkenazi customs differ in whether a second blessing is recited over the head tefillin.</p>`;
-    content += window.prayerContentData.tefillin[state.edition].map(renderPrayer).join("");
-    content += `<p class="content-status">This first bundled section contains the relevant blessing or blessings; Baruch Shem appears only in the Ashkenazi sequence. The accompanying preparatory kavvanah and the full Torah passages associated with tefillin are still being checked and will be added separately.</p>`;
-    prayerContent.innerHTML = content;
-  } else if (state.service === "shacharit" && state.section === 3) {
-    content += `<p class="section-intro">Opening synagogue prayers bundled for offline reading. The Hodu sequence and following passages are being added as a separate verified batch.</p>`;
-    content += window.prayerContentData.shacharitOpening.map(renderPrayer).join("");
-    prayerContent.innerHTML = content;
-  } else if (state.service === "mincha" && state.section === 0) {
-    content += `<p class="section-intro">The complete weekday Mincha Ashrei passage, bundled for offline reading.</p>`;
-    content += window.prayerContentData.minchaAshrei.map(renderPrayer).join("");
-    prayerContent.innerHTML = content;
-  } else if (state.service === "kaddish") {
-    content += `<p class="section-intro">The four Kaddish forms in the selected nusach.</p>`;
-    content += renderPrayer(kaddishTexts[state.edition][state.section]);
-    prayerContent.innerHTML = content;
+  const sectionMode = document.getElementById("sectionMode");
+  const continuousMode = document.getElementById("continuousMode");
+  sectionMode.classList.toggle("active", state.readMode !== "continuous");
+  continuousMode.classList.toggle("active", state.readMode === "continuous");
+  if (state.readMode === "continuous") {
+    prayerContent.innerHTML = service.sections.map((_, i) => sectionMarkup(state.service, i)).join("");
   } else {
-    content += `<div class="content-status"><strong>This prayer section is not bundled yet.</strong><p>We are preparing the complete Hebrew text and English translation for this section. It will appear here when the verified offline prayer file is added. This app does not load prayer text from an outside service.</p></div>`;
-    prayerContent.innerHTML = content;
+    prayerContent.innerHTML = sectionMarkup(state.service, state.section);
   }
   document.documentElement.style.setProperty("--prayer-size", state.textSize + "rem");
 }
+document.getElementById("sectionMode").addEventListener("click", () => { state.readMode = "section"; render(); });
+document.getElementById("continuousMode").addEventListener("click", () => { state.readMode = "continuous"; render(); });
 document.querySelectorAll(".edition-card").forEach(btn => btn.addEventListener("click", () => openEdition(btn.dataset.edition)));
 document.querySelectorAll(".service-tab").forEach(btn => btn.addEventListener("click", () => { state.service = btn.dataset.service; state.section = 0; render(); }));
 document.getElementById("switchEdition").addEventListener("click", () => openEdition(state.edition === "chabad" ? "ashkenaz" : "chabad"));
