@@ -80,3 +80,11 @@ dialog h2{font-size:32px}.about-dedication{background:#f4f0e7;border-radius:10px
 .hebrew-text,.english-text{white-space:normal}
 .hebrew-text br,.english-text br{display:block;content:"";margin-top:.45em}
 @media(max-width:760px){.service-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Continuous reading and quick navigation */
+.reading-modes{display:flex;gap:8px;margin:12px 0 16px}
+.reading-mode{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:8px;padding:9px 14px;font-weight:600}
+.reading-mode.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.continuous-section{padding:10px 0 28px;border-bottom:2px solid #e9e4da;scroll-margin-top:14px}
+.continuous-section:last-child{border-bottom:0}
+.continuous-section>h3{margin-top:4px}
