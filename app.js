@@ -2,11 +2,11 @@ const state = { edition: "chabad", service: "shacharit", section: 0, textSize: 1
 const services = {
   shacharit: {
     en: "Shacharit", he: "שַׁחֲרִית",
-    sections: ["Morning blessings", "Preparatory prayers and Torah blessings", "Pesukei Dezimra", "Shema and its blessings", "Amidah", "Tachanun and closing prayers"]
+    sections: ["Morning blessings", "Tzitzit and Tallit", "Tefillin", "Opening prayers and Hodu", "Pesukei Dezimra", "Blessings of the Shema and Shema", "Amidah", "Tachanun", "Torah reading", "Ashrei and Uva LeZion", "Song of the Day", "Kaveh", "Aleinu", "Six Remembrances"]
   },
   mincha: {
     en: "Mincha", he: "מִנְחָה",
-    sections: ["Ashrei", "Amidah", "Tachanun and closing prayers"]
+    sections: ["Ashrei", "Amidah", "Tachanun", "Aleinu"]
   },
   maariv: {
     en: "Maariv", he: "מַעֲרִיב",
@@ -122,40 +122,58 @@ const kaddishTexts = {
 const sefariaRefs = {
   chabad: {
     shacharit: [
-      "Weekday Siddur Chabad, Shacharit, Morning Blessings",
+      null,
+      "Weekday Siddur Chabad, Shacharit, Tzitzit and Tallit",
+      "Weekday Siddur Chabad, Shacharit, Tefillin",
       "Weekday Siddur Chabad, Shacharit, Morning Prayer",
       "Weekday Siddur Chabad, Shacharit, Pesukei Dezimra",
       "Weekday Siddur Chabad, Shacharit, Blessings of the Shema",
       "Weekday Siddur Chabad, Shacharit, The Amidah",
-      "Weekday Siddur Chabad, Shacharit, Tachnun"
+      "Weekday Siddur Chabad, Shacharit, Tachnun",
+      "Weekday Siddur Chabad, Shacharit, Torah Reading",
+      "Weekday Siddur Chabad, Shacharit, Ashrei Uva LeZion",
+      "Weekday Siddur Chabad, Shacharit, Song of the Day",
+      "Weekday Siddur Chabad, Shacharit, Kaveh",
+      "Weekday Siddur Chabad, Shacharit, Aleinu",
+      "Weekday Siddur Chabad, Shacharit, Six Remembrances"
     ],
     mincha: [
       "Weekday Siddur Chabad, Mincha, Ashrei",
       "Weekday Siddur Chabad, Mincha, Amidah",
-      "Weekday Siddur Chabad, Mincha, Tachanun"
+      "Weekday Siddur Chabad, Mincha, Tachanun",
+      "Weekday Siddur Chabad, Mincha, Aleinu"
     ],
     maariv: ["Weekday Siddur Chabad, Maariv"]
   },
   ashkenaz: {
     shacharit: [
-      "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers",
+      null,
+      "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Tzitzit",
+      "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Tefillin",
       "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers",
       "Siddur Ashkenaz, Weekday, Shacharit, Pesukei Dezimra",
       "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema",
       "Siddur Ashkenaz, Weekday, Shacharit, Amidah",
-      "Siddur Ashkenaz, Weekday, Shacharit, Concluding Prayers"
+      "Siddur Ashkenaz, Weekday, Shacharit, Concluding Prayers",
+      "Siddur Ashkenaz, Weekday, Shacharit, Torah Reading",
+      "Siddur Ashkenaz, Weekday, Shacharit, Concluding Prayers",
+      "Siddur Ashkenaz, Weekday, Shacharit, Song of the Day",
+      "Siddur Ashkenaz, Weekday, Shacharit, Concluding Prayers",
+      "Siddur Ashkenaz, Weekday, Shacharit, Concluding Prayers",
+      "Siddur Ashkenaz, Weekday, Shacharit, Six Remembrances"
     ],
     mincha: [
       "Siddur Ashkenaz, Weekday, Minchah, Ashrei",
       "Siddur Ashkenaz, Weekday, Minchah, Amidah",
-      "Siddur Ashkenaz, Weekday, Minchah, Concluding Prayers"
+      "Siddur Ashkenaz, Weekday, Minchah, Post Amidah, Tachanun",
+      "Siddur Ashkenaz, Weekday, Minchah, Aleinu"
     ],
     maariv: ["Siddur Ashkenaz, Weekday, Maariv"]
   }
 };
 
 function apiUrl(ref) {
-  return "https://www.sefaria.org/api/texts/" + encodeURIComponent(ref) + "?context=0&commentary=0";
+  return "https://www.sefaria.org/api/texts/" + encodeURIComponent(ref) + "?pad=0&context=0&commentary=0&stripItags=1";
 }
 function stripMarkup(value) {
   const el = document.createElement("div");
@@ -172,7 +190,7 @@ function flattenText(value) {
 }
 async function getSefariaText(ref) {
   const url = apiUrl(ref);
-  const cacheName = "siddur-text-cache-v1";
+  const cacheName = "siddur-text-cache-v2";
   if ("caches" in window) {
     const cache = await caches.open(cacheName);
     const saved = await cache.match(url);
@@ -201,7 +219,7 @@ function renderSefariaSection(data, ref) {
   const hebrew = flattenText(data.he || data.heText || data.hebrew || "");
   const english = flattenText(data.text || data.en || data.english || "");
   if (!hebrew && !english) throw new Error("No prayer text was returned for this section.");
-  const title = data.book || ref;
+  const title = data.book || data.ref || ref;
   const sourceUrl = "https://www.sefaria.org/" + encodeURIComponent(ref).replace(/%20/g, "_");
   return `<section class="prayer-entry">
     <h4 class="prayer-title">${escapeHTML(title)}</h4>
