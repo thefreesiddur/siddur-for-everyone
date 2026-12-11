@@ -287,9 +287,10 @@ async function getSefariaText(ref, depth = 0) {
     });
     if (response.ok) {
       const info = await response.json();
-      if (info.node_type === "SchemaNode" && Array.isArray(info.children) && info.children.length) {
-        leafRefs = info.children.map(child => ref + ", " + child);
-      } else if (info.node_type === "JaggedArrayNode") {
+      // A SchemaNode's children from /api/ref are display labels, not
+      // guaranteed complete Sefaria refs. Resolve the actual tree from the
+      // v2 index schema below instead of constructing invalid child refs.
+      if (info.node_type === "JaggedArrayNode") {
         return getSefariaLeafText(ref);
       }
     }
