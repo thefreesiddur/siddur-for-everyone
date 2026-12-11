@@ -1,6 +1,6 @@
 {
-  "name": "A Siddur for Everyone | סידור לכולם",
-  "short_name": "My Siddur",
+  "name": "אבג Siddur | סידור אבג",
+  "short_name": "אבג Siddur",
   "description": "A free Hebrew and English daily siddur.",
   "start_url": "./",
   "scope": "./",
