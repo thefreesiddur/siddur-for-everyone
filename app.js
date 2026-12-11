@@ -173,8 +173,12 @@ const sefariaRefs = {
 };
 
 function apiUrl(ref) {
-  return "https://www.sefaria.org/api/texts/" + encodeURIComponent(ref) + "?pad=0&context=0&commentary=0&stripItags=1";
+  // Sefaria's current API is v3. Request Hebrew and English explicitly so
+  // the app does not mistake a single-language response for a complete entry.
+  return "https://www.sefaria.org/api/v3/texts/" + encodeURIComponent(ref) +
+    "?version=hebrew&version=english&fill_in_missing_segments=1&return_format=text_only";
 }
+
 function stripMarkup(value) {
   const el = document.createElement("div");
   el.innerHTML = String(value ?? "").replace(/<br\s*\/?\s*>/gi, "\n").replace(/<\/(p|div|li)>/gi, "\n");
@@ -190,7 +194,7 @@ function flattenText(value) {
 }
 async function getSefariaText(ref) {
   const url = apiUrl(ref);
-  const cacheName = "siddur-text-cache-v2";
+  const cacheName = "siddur-text-cache-v3";
   if ("caches" in window) {
     const cache = await caches.open(cacheName);
     const saved = await cache.match(url);
@@ -198,9 +202,20 @@ async function getSefariaText(ref) {
   }
   try {
     const response = await fetch(url, { headers: { Accept: "application/json" } });
-    if (!response.ok) throw new Error("The text service returned " + response.status);
+    if (!response.ok) {
+      let detail = "";
+      try { const problem = await response.json(); detail = problem.error || problem.message || ""; } catch (_) {}
+      throw new Error("Sefaria returned HTTP " + response.status + (detail ? ": " + detail : ""));
+    }
     const data = await response.json();
     if (data.error) throw new Error(data.error);
+    const versions = Array.isArray(data.versions) ? data.versions : [];
+    const hasHebrew = versions.some(v => /^he(brew)?$/i.test(v.language || v.languageFamilyName || ""));
+    const hasEnglish = versions.some(v => /^en(glish)?$/i.test(v.language || v.languageFamilyName || ""));
+    if (!hasHebrew && !hasEnglish && !data.he && !data.text && !data.heText) {
+      const warning = Array.isArray(data.warnings) && data.warnings.length ? " " + data.warnings.map(w => w.message || w).join(" ") : "";
+      throw new Error("Sefaria did not return a Hebrew or English text version." + warning);
+    }
     if ("caches" in window) {
       const cache = await caches.open(cacheName);
       await cache.put(url, new Response(JSON.stringify(data), { headers: { "Content-Type": "application/json" } }));
@@ -215,17 +230,24 @@ async function getSefariaText(ref) {
     throw error;
   }
 }
+
 function renderSefariaSection(data, ref) {
-  const hebrew = flattenText(data.he || data.heText || data.hebrew || "");
-  const english = flattenText(data.text || data.en || data.english || "");
+  const versions = Array.isArray(data.versions) ? data.versions : [];
+  const hebrewVersion = versions.find(v => /^he(brew)?$/i.test(v.language || v.languageFamilyName || ""));
+  const englishVersion = versions.find(v => /^en(glish)?$/i.test(v.language || v.languageFamilyName || ""));
+  const hebrew = flattenText(hebrewVersion?.text ?? data.he ?? data.heText ?? data.hebrew ?? "");
+  const english = flattenText(englishVersion?.text ?? data.text ?? data.en ?? data.english ?? "");
   if (!hebrew && !english) throw new Error("No prayer text was returned for this section.");
   const title = data.book || data.ref || ref;
   const sourceUrl = "https://www.sefaria.org/" + encodeURIComponent(ref).replace(/%20/g, "_");
+  const sourceNote = versions.length
+    ? versions.map(v => v.versionTitle).filter(Boolean).join(" · ")
+    : "Sefaria Library";
   return `<section class="prayer-entry">
     <h4 class="prayer-title">${escapeHTML(title)}</h4>
-    <div class="prayer-block"><h5>Hebrew</h5><p class="hebrew-text" dir="rtl" lang="he">${escapeHTML(hebrew).replace(/\n/g, "<br>")}</p></div>
-    <div class="prayer-block"><h5>English translation</h5><p class="english-text">${escapeHTML(english || "An English translation is not available for this section.").replace(/\n/g, "<br>")}</p></div>
-    <p class="prayer-note">Text provided by Sefaria. <a href="${sourceUrl}" target="_blank" rel="noopener">Open source and edition details</a>. Each edition has its own reuse license.</p>
+    ${hebrew ? `<div class="prayer-block"><h5>Hebrew</h5><p class="hebrew-text" dir="rtl" lang="he">${escapeHTML(hebrew).replace(/\n/g, "<br>")}</p></div>` : `<p class="content-status">A Hebrew version is not available for this section.</p>`}
+    ${english ? `<div class="prayer-block"><h5>English translation</h5><p class="english-text">${escapeHTML(english).replace(/\n/g, "<br>")}</p></div>` : `<p class="content-status">An English translation is not available for this section.</p>`}
+    <p class="prayer-note">Source: ${escapeHTML(sourceNote)}. <a href="${sourceUrl}" target="_blank" rel="noopener">Open source and edition details</a>. Check each edition's license before redistribution.</p>
   </section>`;
 }
 
