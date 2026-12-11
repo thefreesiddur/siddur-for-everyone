@@ -235,14 +235,16 @@ async function getSefariaLeafText(ref) {
 // accepts leaf/section refs, but rejects many book-level SchemaNode refs.
 async function getSefariaText(ref, depth = 0) {
   if (depth > 8) throw new Error("Sefaria section nesting is deeper than expected.");
-  const infoUrl = "https://www.sefaria.org/api/ref/" + encodeURIComponent(ref);
+  // Sefaria's ref endpoint accepts URL-style underscores for spaces. Keep
+  // commas readable in the path so nested node titles resolve consistently.
+  const refPath = encodeURIComponent(ref.replace(/ /g, "_")).replace(/%2C/gi, ",");
+  const infoUrl = "https://www.sefaria.org/api/ref/" + refPath;
   let info = null;
   try {
     const response = await fetch(infoUrl, { headers: { Accept: "application/json" } });
     if (response.ok) info = await response.json();
   } catch (_) {
-    // If the reference metadata endpoint is temporarily unavailable, try the
-    // text endpoint directly; a valid leaf reference will still load.
+    // A leaf text request below remains the fallback if metadata is unavailable.
   }
   if (info && info.node_type === "SchemaNode" && Array.isArray(info.children) && info.children.length) {
     const parts = [];
