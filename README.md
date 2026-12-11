@@ -60,7 +60,7 @@ Hebrew text reference: [Sefaria — Siddur Ashkenaz, Weekday Shacharit, Preparat
 
 ### Tefillin prayers — first bundled milestone
 
-The Tefillin section now includes the core blessings as bundled content, with separate Chabad and Ashkenazi forms. Chabad normally uses one blessing for both arm and head tefillin when they are put on consecutively; the Ashkenazi presentation here includes the second blessing for the head tefillin and the customary *Baruch Shem* response. The section is explicitly marked as still in progress: the preparatory *L'shem yichud* and associated Torah passages have not yet been added.
+The Tefillin section now includes the core blessings as bundled content, with separate Chabad and Ashkenazi forms. The Chabad sequence displays its single customary blessing; the Ashkenazi sequence displays the second blessing and *Baruch Shem* response. Chabad normally uses one blessing for both arm and head tefillin when they are put on consecutively; the Ashkenazi presentation here includes the second blessing for the head tefillin and the customary *Baruch Shem* response. The section is explicitly marked as still in progress: the preparatory *L'shem yichud* and associated Torah passages have not yet been added.
 
 Sources consulted:
 - [Sefaria — Siddur Ashkenaz, Weekday Shacharit, Preparatory Prayers, Tefillin](https://www.sefaria.org/Siddur_Ashkenaz%2C_Weekday%2C_Shacharit%2C_Preparatory_Prayers%2C_Tefillin)
