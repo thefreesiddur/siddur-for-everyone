@@ -173,15 +173,19 @@ function render() {
   const service = services[state.service];
   document.querySelectorAll(".service-tab").forEach(btn => btn.classList.toggle("active", btn.dataset.service === state.service));
   sectionLinks.innerHTML = "";
-  service.sections.forEach((name, i) => {
+  const indexItems = state.readMode === "continuous"
+    ? Object.entries(services).flatMap(([serviceKey, serviceItem]) => serviceItem.sections.map((name, i) => ({serviceKey, name, i})))
+    : service.sections.map((name, i) => ({serviceKey:state.service, name, i}));
+  indexItems.forEach(item => {
     const btn = document.createElement("button");
-    btn.className = "section-link" + (i === state.section ? " active" : "");
-    btn.textContent = name;
+    btn.className = "section-link" + (item.serviceKey === state.service && item.i === state.section ? " active" : "");
+    btn.textContent = (state.readMode === "continuous" ? services[item.serviceKey].en + " · " : "") + item.name;
     btn.addEventListener("click", () => {
-      state.section = i;
+      state.service = item.serviceKey;
+      state.section = item.i;
       if (state.readMode === "continuous") {
         render();
-        document.getElementById("section-" + state.service + "-" + i)?.scrollIntoView({behavior:"smooth",block:"start"});
+        document.getElementById("section-" + item.serviceKey + "-" + item.i)?.scrollIntoView({behavior:"smooth",block:"start"});
       } else {
         render();
         window.scrollTo({top:document.querySelector(".reader-layout").offsetTop - 12,behavior:"smooth"});
@@ -194,7 +198,7 @@ function render() {
   sectionMode.classList.toggle("active", state.readMode !== "continuous");
   continuousMode.classList.toggle("active", state.readMode === "continuous");
   if (state.readMode === "continuous") {
-    prayerContent.innerHTML = service.sections.map((_, i) => sectionMarkup(state.service, i)).join("");
+    prayerContent.innerHTML = Object.entries(services).map(([serviceKey, serviceItem]) => `<div class="continuous-service"><h2>${escapeHTML(serviceItem.en)} <span dir="rtl" lang="he">${serviceItem.he}</span></h2>${serviceItem.sections.map((_, i) => sectionMarkup(serviceKey, i)).join("")}</div>`).join("");
   } else {
     prayerContent.innerHTML = sectionMarkup(state.service, state.section);
   }
