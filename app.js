@@ -246,7 +246,7 @@ async function getSchemaLeafRefs(ref) {
   const pieces = ref.split(",").map(s => s.trim());
   const indexTitle = pieces.shift();
   const indexPath = encodeURIComponent(indexTitle.replace(/ /g, "_"));
-  const response = await fetch("https://www.sefaria.org/api/v2/index/" + indexPath, {
+  const response = await fetch("https://www.sefaria.org/api/v2/raw/index/" + indexPath, {
     headers: { Accept: "application/json" }
   });
   if (!response.ok) throw new Error("Sefaria index lookup failed (HTTP " + response.status + ").");
@@ -298,9 +298,7 @@ async function getSefariaText(ref, depth = 0) {
     try {
       leafRefs = await getSchemaLeafRefs(ref);
     } catch (schemaError) {
-      // Preserve a useful diagnostic instead of silently retrying a known complex ref.
-      const data = await getSefariaLeafText(ref);
-      return data;
+      throw new Error("Could not resolve this Sefaria section into individual prayers. " + schemaError.message);
     }
   }
   const combined = new Map();
