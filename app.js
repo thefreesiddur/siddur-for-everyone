@@ -2,21 +2,22 @@ const state = { edition: "chabad", service: "shacharit", section: 0, textSize: 1
 const services = {
   shacharit: {
     en: "Shacharit", he: "שַׁחֲרִית",
-    sections: ["Morning blessings", "Pesukei Dezimra", "Shema and its blessings", "Amidah", "Tachanun and closing prayers"]
+    sections: ["Morning blessings", "Preparatory prayers and Torah blessings", "Pesukei Dezimra", "Shema and its blessings", "Amidah", "Tachanun and closing prayers"]
   },
   mincha: {
     en: "Mincha", he: "מִנְחָה",
-    sections: ["Opening verses", "Ashrei", "Amidah", "Tachanun and closing prayers"]
+    sections: ["Ashrei", "Amidah", "Tachanun and closing prayers"]
   },
   maariv: {
     en: "Maariv", he: "מַעֲרִיב",
-    sections: ["Shema and its blessings", "Amidah", "Aleinu"]
+    sections: ["Complete weekday Maariv"]
   },
   kaddish: {
     en: "Kaddish", he: "קַדִּישׁ",
     sections: ["Chatzi Kaddish (Half Kaddish)", "Kaddish Shalem (Full Kaddish)", "Kaddish Yatom (Mourner’s Kaddish)", "Kaddish D’Rabbanan (Rabbis’ Kaddish)"]
   }
 };
+
 const editionInfo = {
   chabad: { title: "Chabad", subtitle: "נוסח חב״ד" },
   ashkenaz: { title: "Ashkenazi", subtitle: "נוסח אשכנז" }
@@ -114,6 +115,102 @@ const kaddishTexts = {
   ]
 };
 
+// Sefaria's public text API supplies complete siddur sections on demand.
+// Opened sections are cached locally so they remain available offline on this device.
+// Each text is linked back to its source; verify each edition's current license before
+// distributing a public copy of the app.
+const sefariaRefs = {
+  chabad: {
+    shacharit: [
+      "Weekday Siddur Chabad, Shacharit, Morning Blessings",
+      "Weekday Siddur Chabad, Shacharit, Morning Prayer",
+      "Weekday Siddur Chabad, Shacharit, Pesukei Dezimra",
+      "Weekday Siddur Chabad, Shacharit, Blessings of the Shema",
+      "Weekday Siddur Chabad, Shacharit, The Amidah",
+      "Weekday Siddur Chabad, Shacharit, Tachnun"
+    ],
+    mincha: [
+      "Weekday Siddur Chabad, Mincha, Ashrei",
+      "Weekday Siddur Chabad, Mincha, Amidah",
+      "Weekday Siddur Chabad, Mincha, Tachanun"
+    ],
+    maariv: ["Weekday Siddur Chabad, Maariv"]
+  },
+  ashkenaz: {
+    shacharit: [
+      "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers",
+      "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers",
+      "Siddur Ashkenaz, Weekday, Shacharit, Pesukei Dezimra",
+      "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema",
+      "Siddur Ashkenaz, Weekday, Shacharit, Amidah",
+      "Siddur Ashkenaz, Weekday, Shacharit, Concluding Prayers"
+    ],
+    mincha: [
+      "Siddur Ashkenaz, Weekday, Minchah, Ashrei",
+      "Siddur Ashkenaz, Weekday, Minchah, Amidah",
+      "Siddur Ashkenaz, Weekday, Minchah, Concluding Prayers"
+    ],
+    maariv: ["Siddur Ashkenaz, Weekday, Maariv"]
+  }
+};
+
+function apiUrl(ref) {
+  return "https://www.sefaria.org/api/texts/" + encodeURIComponent(ref) + "?context=0&commentary=0";
+}
+function stripMarkup(value) {
+  const el = document.createElement("div");
+  el.innerHTML = String(value ?? "").replace(/<br\s*\/?\s*>/gi, "\n").replace(/<\/(p|div|li)>/gi, "\n");
+  return (el.textContent || "").replace(/\u00a0/g, " ").trim();
+}
+function flattenText(value) {
+  if (Array.isArray(value)) return value.map(flattenText).filter(Boolean).join("\n");
+  if (value && typeof value === "object") {
+    if (typeof value.text === "string") return stripMarkup(value.text);
+    return Object.values(value).map(flattenText).filter(Boolean).join("\n");
+  }
+  return typeof value === "string" ? stripMarkup(value) : "";
+}
+async function getSefariaText(ref) {
+  const url = apiUrl(ref);
+  const cacheName = "siddur-text-cache-v1";
+  if ("caches" in window) {
+    const cache = await caches.open(cacheName);
+    const saved = await cache.match(url);
+    if (!navigator.onLine && saved) return saved.json();
+  }
+  try {
+    const response = await fetch(url, { headers: { Accept: "application/json" } });
+    if (!response.ok) throw new Error("The text service returned " + response.status);
+    const data = await response.json();
+    if (data.error) throw new Error(data.error);
+    if ("caches" in window) {
+      const cache = await caches.open(cacheName);
+      await cache.put(url, new Response(JSON.stringify(data), { headers: { "Content-Type": "application/json" } }));
+    }
+    return data;
+  } catch (error) {
+    if ("caches" in window) {
+      const cache = await caches.open(cacheName);
+      const saved = await cache.match(url);
+      if (saved) return saved.json();
+    }
+    throw error;
+  }
+}
+function renderSefariaSection(data, ref) {
+  const hebrew = flattenText(data.he || data.heText || data.hebrew || "");
+  const english = flattenText(data.text || data.en || data.english || "");
+  if (!hebrew && !english) throw new Error("No prayer text was returned for this section.");
+  const title = data.book || ref;
+  const sourceUrl = "https://www.sefaria.org/" + encodeURIComponent(ref).replace(/%20/g, "_");
+  return `<section class="prayer-entry">
+    <h4 class="prayer-title">${escapeHTML(title)}</h4>
+    <div class="prayer-block"><h5>Hebrew</h5><p class="hebrew-text" dir="rtl" lang="he">${escapeHTML(hebrew).replace(/\n/g, "<br>")}</p></div>
+    <div class="prayer-block"><h5>English translation</h5><p class="english-text">${escapeHTML(english || "An English translation is not available for this section.").replace(/\n/g, "<br>")}</p></div>
+    <p class="prayer-note">Text provided by Sefaria. <a href="${sourceUrl}" target="_blank" rel="noopener">Open source and edition details</a>. Each edition has its own reuse license.</p>
+  </section>`;
+}
+
 const welcome = document.getElementById("welcome");
 const reader = document.getElementById("reader");
 const prayerContent = document.getElementById("prayerContent");
@@ -155,15 +252,34 @@ function render() {
   const section = service.sections[state.section];
   let content = `<p class="eyebrow">${editionInfo[state.edition].title.toUpperCase()} EDITION · ${service.en.toUpperCase()}</p><h3>${escapeHTML(section)}</h3><p class="hebrew-label" dir="rtl" lang="he">${service.he}</p>`;
   if (state.service === "shacharit" && state.section === 0) {
-    content += `<p class="section-intro">Opening prayers for the morning. The Hebrew text is presented with vowel points (ניקוד), followed by an English translation.</p>`;
+    content += `<p class="section-intro">Opening blessings. Hebrew with vowel points is followed by an English translation.</p>`;
     content += morningBlessings.map(renderPrayer).join("");
+    prayerContent.innerHTML = content;
   } else if (state.service === "kaddish") {
-    content += `<p class="section-intro">Four distinct Kaddish texts, with the wording for the selected nusach. Hebrew with nikud is followed by an English translation.</p>`;
+    content += `<p class="section-intro">The four Kaddish forms in the selected nusach.</p>`;
     content += renderPrayer(kaddishTexts[state.edition][state.section]);
+    prayerContent.innerHTML = content;
   } else {
-    content += `<div class="content-status"><strong>This section is not published yet.</strong><p>We are adding and checking the complete prayer text for this section. We have intentionally removed the sample text rather than show something that is not a real prayer.</p></div>`;
+    const refs = sefariaRefs[state.edition]?.[state.service] || [];
+    const ref = refs[state.section];
+    if (!ref) {
+      content += `<div class="content-status"><strong>This section is not available yet.</strong><p>We are keeping this section clearly marked rather than displaying incomplete or invented prayer text.</p></div>`;
+      prayerContent.innerHTML = content;
+    } else {
+      content += `<p class="section-intro">Loading the complete text for this section from Sefaria. Once opened, it is saved on this phone for offline reading.</p><div class="content-status" id="textLoading">Loading prayer text…</div>`;
+      prayerContent.innerHTML = content;
+      const requestedService = state.service, requestedSection = state.section, requestedEdition = state.edition;
+      getSefariaText(ref).then(data => {
+        if (state.service !== requestedService || state.section !== requestedSection || state.edition !== requestedEdition) return;
+        const loaded = renderSefariaSection(data, ref);
+        prayerContent.innerHTML = `<p class="eyebrow">${editionInfo[state.edition].title.toUpperCase()} EDITION · ${service.en.toUpperCase()}</p><h3>${escapeHTML(section)}</h3><p class="hebrew-label" dir="rtl" lang="he">${service.he}</p>${loaded}`;
+      }).catch(error => {
+        if (state.service !== requestedService || state.section !== requestedSection || state.edition !== requestedEdition) return;
+        const loading = document.getElementById("textLoading");
+        if (loading) loading.innerHTML = `<strong>Could not load this prayer right now.</strong><p>${escapeHTML(error.message)} If you have opened this section before, try again while online so it can be saved for offline use.</p><p><a href="https://www.sefaria.org/${encodeURIComponent(ref).replace(/%20/g, "_")}" target="_blank" rel="noopener">Open this prayer on Sefaria</a></p>`;
+      });
+    }
   }
-  prayerContent.innerHTML = content;
   document.documentElement.style.setProperty("--prayer-size", state.textSize + "rem");
 }
 document.querySelectorAll(".edition-card").forEach(btn => btn.addEventListener("click", () => openEdition(btn.dataset.edition)));
