@@ -88,3 +88,20 @@ dialog h2{font-size:32px}.about-dedication{background:#f4f0e7;border-radius:10px
 .continuous-section{padding:10px 0 28px;border-bottom:2px solid #e9e4da;scroll-margin-top:14px}
 .continuous-section:last-child{border-bottom:0}
 .continuous-section>h3{margin-top:4px}
+
+
+/* Mincha review: calendar settings and private personal prayers */
+.mincha-settings,.mincha-refuah{background:#f2f5f8;border:1px solid #d6dfe9;border-radius:12px;padding:16px;margin:16px 0;color:var(--navy)}
+.mincha-settings summary,.mincha-refuah summary{cursor:pointer;font-weight:700;line-height:1.5}
+.mincha-date{font-weight:700;margin:8px 0 2px}.mincha-summary,.mincha-help{font-size:13px;line-height:1.6;color:#526477;margin:8px 0}
+.mincha-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.mincha-grid label,.refuah-manager form label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;min-width:0}
+.mincha-grid input,.mincha-grid select,.refuah-manager input:not([type=checkbox]),.refuah-manager select{font:inherit;box-sizing:border-box;padding:10px;border:1px solid #b6c3d4;border-radius:7px;background:#fff;color:var(--ink);width:100%;min-height:44px}
+.refuah-manager{border-top:1px solid #d6dfe9;margin-top:12px;padding-top:12px}
+.refuah-manager h4{margin:0 0 12px}
+.refuah-person{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #d6dfe9}
+.refuah-person label{display:flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere}
+.refuah-person input{width:20px;height:20px;flex:none}
+.refuah-manager form{display:grid;gap:10px;margin-top:12px}
+.refuah-add{background:var(--navy);color:#fff;font:inherit;border:0;padding:12px;border-radius:8px;font-weight:600}
+@media(max-width:600px){.mincha-grid{grid-template-columns:1fr}.mincha-settings,.mincha-refuah{padding:12px}}
